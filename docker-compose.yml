@@ -1,0 +1,103 @@
+version: "3.9"
+
+services:
+  exploit-notes:
+    build:
+      context: ./exploit-notes
+      dockerfile: Dockerfile
+    container_name: exploit-notes
+    restart: unless-stopped
+    volumes:
+      - exploit-notes:/site
+    ports:
+      - "3400:80"
+  gtfobins:
+    build:
+      context: ./gtfobins
+      dockerfile: Dockerfile
+    container_name: gtfobins
+    restart: unless-stopped
+    volumes:
+      - gtfobins:/app
+    ports:
+      - "3401:4000"
+  hackthecloud:
+    build:
+      context: ./hackthecloud
+      dockerfile: Dockerfile
+    container_name: hackthecloud
+    restart: unless-stopped
+    volumes:
+      - hackthecloud:/app
+    ports:
+      - "3402:80"
+  hacktricks:
+    build:
+      context: ./hacktricks
+      dockerfile: Dockerfile
+    container_name: hacktricks
+    restart: unless-stopped
+    volumes:
+      - hacktricks:/app
+    ports:
+      - "3403:3000"
+    environment:
+      - LANG=master 
+    platform: linux/amd64    
+  the-hacker-recipes:
+    build:
+      context: ./the-hacker-recipes
+      dockerfile: Dockerfile
+    container_name: the-hacker-recipes
+    restart: unless-stopped
+    volumes:
+      - the-hacker-recipes:/app
+    ports:
+      - "3404:80"
+  internetallthethings:
+    build:
+      context: ./internetallthethings
+      dockerfile: Dockerfile
+    container_name: internetallthethings
+    restart: unless-stopped
+    volumes:
+      - internetallthethings:/app
+    ports:
+      - "3405:80"
+  lolbas:
+    build:
+      context: ./lolbas
+      dockerfile: Dockerfile
+    container_name: lolbas
+    restart: unless-stopped
+    volumes:
+      - lolbas:/site
+    ports:
+      - "3406:4000"
+  payloadallthethings:
+    build:
+      context: ./payloadallthethings
+      dockerfile: Dockerfile
+    container_name: payloadallthethings
+    restart: unless-stopped
+    volumes:
+      - payloadallthethings:/app
+    ports:
+      - "3407:80"
+volumes:
+  gtfobins:
+    driver: local
+  exploit-notes:
+    driver: local
+  hackthecloud:
+    driver: local
+  hacktricks:
+    driver: local
+  the-hacker-recipes:
+    driver: local
+  internetallthethings:
+    driver: local
+  lolbas:
+    driver: local
+  payloadallthethings:
+    driver: local
